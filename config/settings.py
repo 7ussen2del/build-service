@@ -63,6 +63,42 @@ DATABASES = {
     )
 }
 
+
+# --------------------------------------------------------------------------
+# JWT Authentication (RS256 - Public Key Verification Only)
+# --------------------------------------------------------------------------
+
+JWT_PUBLIC_KEY_PATH = os.environ.get("JWT_PUBLIC_KEY_PATH", "")
+
+JWT_ALGORITHM = "RS256"
+JWT_USER_ID_CLAIM = os.environ.get("JWT_USER_ID_CLAIM", "user_id")
+JWT_ISSUER = os.environ.get("JWT_ISSUER", "auth-service")
+JWT_AUDIENCE = os.environ.get("JWT_AUDIENCE", "infraops")
+
+JWT_PUBLIC_KEY = ""
+
+if JWT_PUBLIC_KEY_PATH:
+    with open(JWT_PUBLIC_KEY_PATH, "r", encoding="utf-8") as key_file:
+        JWT_PUBLIC_KEY = key_file.read()
+
+
+# --------------------------------------------------------------------------
+# Django REST Framework
+# --------------------------------------------------------------------------
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "builds.authentication.JWTAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+}
+
+
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
