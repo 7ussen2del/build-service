@@ -8,7 +8,7 @@ pipeline {
         text(name: 'DOCKERFILE_B64', defaultValue: '')
         string(name: 'IMAGE_REPOSITORY', defaultValue: '')
         string(name: 'IMAGE_TAG', defaultValue: '')
-        string(name: 'CALLBACK_URL', defaultValue: '')
+        string(name: 'CALLBACK_URL', defaultValue: 'http://build-svc:8002')
     }
 
     environment {

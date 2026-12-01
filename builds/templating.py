@@ -14,10 +14,10 @@ from jinja2.sandbox import SandboxedEnvironment
 
 # Base image per application type, passed to the template as `base_image`.
 BASE_IMAGES = {
-    "django": "python:3.12-slim",
-    "flask": "python:3.12-slim",
-    "node": "node:20-slim",
-    "react": "node:20-slim",
+    "django": "python:3.12.16-alpine3.24",
+    "flask": "python:3.12.16-alpine3.24",
+    "node": "node:22.19-alpine",
+    "react": "node:22.19-alpine",
 }
 
 
