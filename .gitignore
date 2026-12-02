@@ -7,3 +7,4 @@ db.sqlite3
 .venv/
 .venv_check/
 /staticfiles/
+*.pem
