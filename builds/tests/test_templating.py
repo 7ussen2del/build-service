@@ -7,12 +7,12 @@ from builds.templating import TemplateError, render_dockerfile
 
 
 def _render(**overrides):
-    kwargs = dict(
-        source_directory="src",
-        run_command="bash ./run.sh",
-        port=8000,
-        requirements_file="requirements.txt",
-    )
+    kwargs = {
+        "source_directory": "src",
+        "run_command": "bash ./run.sh",
+        "port": 8000,
+        "requirements_file": "requirements.txt",
+    }
     application_type = overrides.pop("application_type", "django")
     kwargs.update(overrides)
     return render_dockerfile(application_type, **kwargs)

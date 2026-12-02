@@ -14,19 +14,19 @@ def test_project_configuration():
 
 
 def _make_build(**overrides):
-    data = dict(
-        request_id=uuid.uuid4(),
-        application_id=42,
-        owner_id=17,
-        name="mates",
-        repository_url="https://github.com/omar-mn/mates",
-        branch="main",
-        application_type=ApplicationType.DJANGO,
-        source_directory="src",
-        requirements_file="requirements.txt",
-        port=8000,
-        run_command="bash ./run.sh",
-    )
+    data = {
+        "request_id": uuid.uuid4(),
+        "application_id": 42,
+        "owner_id": 17,
+        "name": "mates",
+        "repository_url": "https://github.com/omar-mn/mates",
+        "branch": "main",
+        "application_type": ApplicationType.DJANGO,
+        "source_directory": "src",
+        "requirements_file": "requirements.txt",
+        "port": 8000,
+        "run_command": "bash ./run.sh",
+    }
     data.update(overrides)
     return Build.objects.create(**data)
 

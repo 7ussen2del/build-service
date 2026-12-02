@@ -1,6 +1,6 @@
 """Phase 5 tests: notification payloads and dispatch (README section 8)."""
-from datetime import datetime, timezone as dt_timezone
 import uuid
+from datetime import UTC, datetime
 from unittest.mock import MagicMock
 
 import pytest
@@ -15,31 +15,31 @@ DIGEST = "sha256:" + "a" * 64
 
 def _build(status, **extra):
     now = timezone.now()
-    data = dict(
-        request_id=uuid.uuid4(),
-        application_id=42,
-        owner_id=17,
-        name="mates",
-        repository_url="https://github.com/omar-mn/mates",
-        branch="main",
-        application_type="django",
-        source_directory="src",
-        requirements_file="requirements.txt",
-        port=8000,
-        run_command="bash ./run.sh",
-        status=status,
-        commit_sha="a" * 40,
-        started_at=now,
-        finished_at=now,
-    )
+    data = {
+        "request_id": uuid.uuid4(),
+        "application_id": 42,
+        "owner_id": 17,
+        "name": "mates",
+        "repository_url": "https://github.com/omar-mn/mates",
+        "branch": "main",
+        "application_type": "django",
+        "source_directory": "src",
+        "requirements_file": "requirements.txt",
+        "port": 8000,
+        "run_command": "bash ./run.sh",
+        "status": status,
+        "commit_sha": "a" * 40,
+        "started_at": now,
+        "finished_at": now,
+    }
     data.update(extra)
     return Build.objects.create(**data)
 
 
 @pytest.mark.django_db
 def test_application_payload_success_shape():
-    started = datetime(2026, 1, 1, 10, 0, 0, tzinfo=dt_timezone.utc)
-    finished = datetime(2026, 1, 1, 10, 5, 0, tzinfo=dt_timezone.utc)
+    started = datetime(2026, 1, 1, 10, 0, 0, tzinfo=UTC)
+    finished = datetime(2026, 1, 1, 10, 5, 0, tzinfo=UTC)
     build = _build(
         BuildStatus.SUCCESS,
         image_repository="acme/p-17-mates",
@@ -145,7 +145,7 @@ def test_notify_application_sends_result_task(monkeypatch):
 
 @pytest.mark.django_db
 def test_notify_application_started_posts_started_event(monkeypatch):
-    started = datetime(2026, 1, 1, 10, 0, 0, tzinfo=dt_timezone.utc)
+    started = datetime(2026, 1, 1, 10, 0, 0, tzinfo=UTC)
     build = _build(BuildStatus.BUILDING, started_at=started, finished_at=None)
     monkeypatch.setattr(settings, "APP_SERVICE_URL", "http://application-service:3000")
     monkeypatch.setattr(settings, "APP_SERVICE_TOKEN", "secret-token")

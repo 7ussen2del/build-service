@@ -5,9 +5,9 @@ section 3), ``builds.run_build_pipeline`` runs the build (README sections 5-6),
 and the ``notify_*`` tasks report the result to the other services (README
 section 8).
 """
-from datetime import timezone as dt_timezone
 import logging
 import uuid
+from datetime import UTC
 
 import requests
 from celery import current_app, shared_task
@@ -64,18 +64,18 @@ def _safe_snapshot(payload):
     if port is not None and not (1 <= port <= 65535):
         port = None
     requirements_file = payload.get("requirements_file")
-    return dict(
-        name=text("name", 100),
-        repository_url=text("repository_url", 500),
-        branch=text("branch", 200),
-        application_type=text("application_type", 20),
-        source_directory=text("source_directory", 500),
-        requirements_file=(
+    return {
+        "name": text("name", 100),
+        "repository_url": text("repository_url", 500),
+        "branch": text("branch", 200),
+        "application_type": text("application_type", 20),
+        "source_directory": text("source_directory", 500),
+        "requirements_file": (
             str(requirements_file)[:500] if requirements_file not in (None, "") else None
         ),
-        port=port,
-        run_command=text("run_command", 1000),
-    )
+        "port": port,
+        "run_command": text("run_command", 1000),
+    }
 
 
 @shared_task(name="builds.start_build")
@@ -164,17 +164,17 @@ def run_build_pipeline(build_id):
 # Target task name on the shared broker (README section 8).
 DEPLOYMENT_DEPLOY_TASK = "deployments.deploy_image"
 
-_NOTIFY_OPTS = dict(
-    autoretry_for=(Exception,),
-    retry_backoff=True,
-    retry_backoff_max=600,
-    max_retries=5,
-    retry_jitter=True,
-)
+_NOTIFY_OPTS = {
+    "autoretry_for": (Exception,),
+    "retry_backoff": True,
+    "retry_backoff_max": 600,
+    "max_retries": 5,
+    "retry_jitter": True,
+}
 
 
 def _iso_utc(dt):
-    return dt.astimezone(dt_timezone.utc).isoformat()
+    return dt.astimezone(UTC).isoformat()
 
 
 def _format_failure_message(build):
@@ -190,8 +190,7 @@ def _format_failure_message(build):
 def _application_payload(build):
     finished_at = build.finished_at or timezone.now()
     started_at = build.started_at or finished_at
-    if finished_at < started_at:
-        finished_at = started_at
+    finished_at = max(finished_at, started_at)
     payload = {
         "build_id": str(build.build_id),
         "application_id": build.application_id,

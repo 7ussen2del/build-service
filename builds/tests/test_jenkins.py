@@ -8,19 +8,19 @@ from integrations.jenkins import JenkinsError
 
 
 def _params(**overrides):
-    params = dict(
-        base_url="https://jenkins",
-        user="SECRET-USER",
-        token="SECRET-TOKEN",
-        timeout=30,
-        build_id="b1",
-        repo_url="https://host/repo",
-        commit_sha="a" * 40,
-        dockerfile_b64="RlJPTSB4Cg==",
-        image_repository="acme/autodeploy-17-mates",
-        image_tag="a82f91c",
-        callback_url="https://cb/internal/builds/b1/result/",
-    )
+    params = {
+        "base_url": "https://jenkins",
+        "user": "SECRET-USER",
+        "token": "SECRET-TOKEN",
+        "timeout": 30,
+        "build_id": "b1",
+        "repo_url": "https://host/repo",
+        "commit_sha": "a" * 40,
+        "dockerfile_b64": "RlJPTSB4Cg==",
+        "image_repository": "acme/autodeploy-17-mates",
+        "image_tag": "a82f91c",
+        "callback_url": "https://cb/internal/builds/b1/result/",
+    }
     params.update(overrides)
     return params
 

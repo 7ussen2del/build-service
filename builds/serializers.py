@@ -15,7 +15,7 @@ _NAME_RE = re.compile(r"^[a-z0-9-]+$")
 
 
 def _check_relative_path(value):
-    if value.startswith("/") or value.startswith("\\"):
+    if value.startswith(("/", "\\")):
         raise serializers.ValidationError("Must be a relative path (no leading '/').")
     if ".." in re.split(r"[\\/]", value):
         raise serializers.ValidationError("Must not contain '..'.")

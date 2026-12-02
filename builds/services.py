@@ -10,6 +10,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from integrations import git, jenkins, naming
+
 from . import templating
 from .models import Build, BuildStatus
 
