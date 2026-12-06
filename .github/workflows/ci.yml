@@ -2,13 +2,12 @@ name: Build Service CI
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [ develop, main ]
+
 permissions:
   contents: read
   id-token: write
+
 jobs:
   lint:
     runs-on: ubuntu-latest
