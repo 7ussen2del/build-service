@@ -8,7 +8,6 @@ permissions:
   contents: read
   id-token: write
 
-
 jobs:
   lint:
     runs-on: ubuntu-latest
