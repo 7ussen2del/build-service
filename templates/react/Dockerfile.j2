@@ -1,4 +1,3 @@
-
 # Stage 1: Build
 FROM {{ base_image }} AS build
 
@@ -14,9 +13,15 @@ RUN if [ -f package-lock.json ]; then \
 
 COPY {{ source_directory }} .
 
-RUN npm run build \
+# Force the app to be served from the domain root ("/"), because the platform
+# does not host apps under a sub-path. Overrides Vite "base" and CRA "homepage".
+RUN if grep -q '"vite"' package.json; then \
+        npm run build -- --base=/; \
+    else \
+        PUBLIC_URL=/ npm run build; \
+    fi \
     && mkdir -p /out \
-    && cp -r dist/. /out/ 2>/dev/null || cp -r build/. /out/
+    && (cp -r dist/. /out/ 2>/dev/null || cp -r build/. /out/)
 
 
 # Stage 2: Nginx
